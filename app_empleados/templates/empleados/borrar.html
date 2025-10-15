@@ -1,0 +1,50 @@
+<!-- START OF FILE app_empleados/templates/empleados/borrar.html -->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirmar Borrado de Empleado</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f8f9fa; color: #343a40; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 80vh; }
+        .container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            max-width: 500px;
+            text-align: center;
+        }
+        h1 { color: #dc3545; margin-bottom: 25px; font-size: 1.8em; }
+        p { font-size: 1.1em; margin-bottom: 20px; }
+        .btn-group { margin-top: 30px; }
+        .btn {
+            padding: 12px 25px;
+            text-decoration: none;
+            color: white;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 0 10px;
+            display: inline-block;
+            transition: background-color 0.3s ease;
+        }
+        .btn-confirmar { background-color: #dc3545; border: none; cursor: pointer; }
+        .btn-confirmar:hover { background-color: #c82333; }
+        .btn-cancelar { background-color: #6c757d; }
+        .btn-cancelar:hover { background-color: #5a6268; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>¿Estás seguro de borrar a {{ empleado.nombre }} {{ empleado.apellido }}?</h1>
+        <p>Puesto: **{{ empleado.puesto }}**</p>
+        <p>Salario: **${{ empleado.salario }}**</p>
+
+        <form method="post" class="btn-group">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-confirmar">Sí, Borrar</button>
+            <a href="{% url 'index_empleados' %}" class="btn btn-cancelar">Cancelar</a>
+        </form>
+    </div>
+</body>
+</html>
